@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports | NovaCare</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1e293b;
+            --accent: #3b82f6;
+            --bg-light: #f8fafc;
+            --white: #ffffff;
+            --text-dark: #0f172a;
+            --text-gray: #64748b;
+            --success: #10b981;
+            --danger: #ef4444;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .sidebar {
+            width: 260px;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            padding: 25px;
+            box-shadow: 4px 0 15px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .logo span { color: var(--accent); }
+
+        nav { display: flex; flex-direction: column; gap: 12px; }
+
+        nav a {
+            color: #94a3b8;
+            text-decoration: none;
+            padding: 12px 15px;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            font-weight: 400;
+        }
+
+        nav a:hover, nav a.active {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 40px;
+            overflow-y: auto;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 35px;
+        }
+
+        h1 { font-weight: 600; margin: 0; font-size: 1.8rem; }
+
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: opacity 0.3s;
+        }
+
+        .btn-primary:hover { opacity: 0.9; }
+
+        .report-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .report-card {
+            background: var(--white);
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+        }
+
+        .report-card h3 {
+            margin: 0 0 10px 0;
+            color: var(--primary);
+        }
+
+        .report-card p {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+            margin: 10px 0;
+        }
+
+        .report-stat {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin: 15px 0;
+        }
+
+        .btn-generate {
+            width: 100%;
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-top: 15px;
+            transition: opacity 0.3s;
+        }
+
+        .btn-generate:hover { opacity: 0.9; }
+    </style>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="logo">Nova<span>Care</span></div>
+        <nav>
+            <a href="index.html">Dashboard</a>
+            <a href="patients.html">Patient Records</a>
+            <a href="appointments.html">Appointments</a>
+            <a href="pharmacy.html">Pharmacy</a>
+            <a href="reports.html" class="active">Reports</a>
+            <a href="settings.html">Settings</a>
+        </nav>
+        <div style="margin-top: auto; text-align: center; font-size: 0.8rem; color: #64748b;">
+            © 2023 NovaCare Premium
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header>
+            <h1>Reports & Analytics</h1>
+            <button class="btn-primary">📊 Export Reports</button>
+        </header>
+
+        <div class="report-grid">
+            <div class="report-card">
+                <h3>Patient Statistics</h3>
+                <p>Comprehensive patient data analysis</p>
+                <div class="report-stat">1,284</div>
+                <p style="font-size: 0.85rem;">Active patients in system</p>
+                <button class="btn-generate">View Detailed Report</button>
+            </div>
+
+            <div class="report-card">
+                <h3>Revenue Report</h3>
+                <p>Monthly revenue and trends</p>
+                <div class="report-stat">$12.4K</div>
+                <p style="font-size: 0.85rem;">This month's revenue</p>
+                <button class="btn-generate">View Detailed Report</button>
+            </div>
+
+            <div class="report-card">
+                <h3>Appointment Analytics</h3>
+                <p>Appointment scheduling trends</p>
+                <div class="report-stat">42</div>
+                <p style="font-size: 0.85rem;">Daily appointments average</p>
+                <button class="btn-generate">View Detailed Report</button>
+            </div>
+
+            <div class="report-card">
+                <h3>Staff Performance</h3>
+                <p>Doctor and staff metrics</p>
+                <div class="report-stat">12</div>
+                <p style="font-size: 0.85rem;">Active healthcare providers</p>
+                <button class="btn-generate">View Detailed Report</button>
+            </div>
+
+            <div class="report-card">
+                <h3>Pharmacy Inventory</h3>
+                <p>Medication stock analysis</p>
+                <div class="report-stat">1,460</div>
+                <p style="font-size: 0.85rem;">Total medication units</p>
+                <button class="btn-generate">View Detailed Report</button>
+            </div>
+
+            <div class="report-card">
+                <h3>Patient Satisfaction</h3>
+                <p>Survey and feedback scores</p>
+                <div class="report-stat">4.8/5</div>
+                <p style="font-size: 0.85rem;">Average satisfaction rating</p>
+                <button class="btn-generate">View Detailed Report</button>
+            </div>
+        </div>
+    </main>
+
+</body>
+</html>

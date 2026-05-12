@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pharmacy | NovaCare</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1e293b;
+            --accent: #3b82f6;
+            --bg-light: #f8fafc;
+            --white: #ffffff;
+            --text-dark: #0f172a;
+            --text-gray: #64748b;
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .sidebar {
+            width: 260px;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            padding: 25px;
+            box-shadow: 4px 0 15px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .logo span { color: var(--accent); }
+
+        nav { display: flex; flex-direction: column; gap: 12px; }
+
+        nav a {
+            color: #94a3b8;
+            text-decoration: none;
+            padding: 12px 15px;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            font-weight: 400;
+        }
+
+        nav a:hover, nav a.active {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 40px;
+            overflow-y: auto;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 35px;
+        }
+
+        h1 { font-weight: 600; margin: 0; font-size: 1.8rem; }
+
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: opacity 0.3s;
+        }
+
+        .btn-primary:hover { opacity: 0.9; }
+
+        .inventory-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .drug-card {
+            background: var(--white);
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+        }
+
+        .drug-card h3 { margin: 0 0 10px 0; color: var(--primary); }
+
+        .stock-bar {
+            width: 100%;
+            height: 8px;
+            background: #e2e8f0;
+            border-radius: 4px;
+            margin: 15px 0;
+            overflow: hidden;
+        }
+
+        .stock-fill {
+            height: 100%;
+            background: var(--success);
+            border-radius: 4px;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            margin: 8px 0;
+            font-size: 0.9rem;
+        }
+
+        .info-label { color: var(--text-gray); }
+
+        .btn-order {
+            width: 100%;
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-top: 15px;
+            transition: opacity 0.3s;
+        }
+
+        .btn-order:hover { opacity: 0.9; }
+    </style>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="logo">Nova<span>Care</span></div>
+        <nav>
+            <a href="index.html">Dashboard</a>
+            <a href="patients.html">Patient Records</a>
+            <a href="appointments.html">Appointments</a>
+            <a href="pharmacy.html" class="active">Pharmacy</a>
+            <a href="reports.html">Reports</a>
+            <a href="settings.html">Settings</a>
+        </nav>
+        <div style="margin-top: auto; text-align: center; font-size: 0.8rem; color: #64748b;">
+            © 2023 NovaCare Premium
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header>
+            <h1>Pharmacy Inventory</h1>
+            <button class="btn-primary">+ Order Medication</button>
+        </header>
+
+        <div class="inventory-grid">
+            <div class="drug-card">
+                <h3>Metformin 500mg</h3>
+                <div class="info-row">
+                    <span class="info-label">Stock:</span>
+                    <span>450 tablets</span>
+                </div>
+                <div class="stock-bar">
+                    <div class="stock-fill" style="width: 90%;"></div>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Unit Price:</span>
+                    <span>$0.50</span>
+                </div>
+                <button class="btn-order">Manage Stock</button>
+            </div>
+
+            <div class="drug-card">
+                <h3>Lisinopril 10mg</h3>
+                <div class="info-row">
+                    <span class="info-label">Stock:</span>
+                    <span>120 tablets</span>
+                </div>
+                <div class="stock-bar">
+                    <div class="stock-fill" style="width: 25%; background: var(--danger);"></div>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Unit Price:</span>
+                    <span>$1.20</span>
+                </div>
+                <button class="btn-order">Manage Stock</button>
+            </div>
+
+            <div class="drug-card">
+                <h3>Aspirin 100mg</h3>
+                <div class="info-row">
+                    <span class="info-label">Stock:</span>
+                    <span>680 tablets</span>
+                </div>
+                <div class="stock-bar">
+                    <div class="stock-fill" style="width: 85%;"></div>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Unit Price:</span>
+                    <span>$0.15</span>
+                </div>
+                <button class="btn-order">Manage Stock</button>
+            </div>
+
+            <div class="drug-card">
+                <h3>Amoxicillin 250mg</h3>
+                <div class="info-row">
+                    <span class="info-label">Stock:</span>
+                    <span>210 tablets</span>
+                </div>
+                <div class="stock-bar">
+                    <div class="stock-fill" style="width: 42%; background: var(--warning);"></div>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Unit Price:</span>
+                    <span>$0.80</span>
+                </div>
+                <button class="btn-order">Manage Stock</button>
+            </div>
+        </div>
+    </main>
+
+</body>
+</html>
